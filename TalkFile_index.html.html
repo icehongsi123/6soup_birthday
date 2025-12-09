@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>강유승 25살 생일 축하</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --mc-grass: #3ba55b;
+            --mc-dirt: #8b5a3c;
+            --mc-sky-top: #66ccff;
+            --mc-sky-bottom: #b3e6ff;
+            --mc-stone: #7f7f7f;
+            --mc-gold: #ffdd33;
+            --mc-dark: #1b1b1b;
+            --mc-wood: #8b4513;
+        }
+
+        body {
+            font-family: "Press Start 2P", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(to bottom, var(--mc-sky-top), var(--mc-sky-bottom) 50%, var(--mc-grass) 50%, var(--mc-dirt) 100%);
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 16px;
+            width: 100%;
+        }
+
+        .birthday-badge {
+            display: inline-block;
+            background: linear-gradient(to bottom, #ffdd33, #ffb347);
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 8px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            border: 2px solid #000;
+            box-shadow: 0 3px 0 #000;
+            color: #000;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--mc-gold);
+            text-shadow: 2px 2px 0 #000, -2px -2px 0 #000;
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-size: 11px;
+            color: #d0ffd6;
+            margin-bottom: 16px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+            width: 100%;
+        }
+
+        .profile-section {
+            text-align: center;
+            width: 100%;
+        }
+
+        .avatar-container {
+            margin-bottom: 8px;
+            perspective: 1000px;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            background: linear-gradient(to bottom, #ffdd33, #ffb347);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            box-shadow: 0 4px 0 #000;
+            border: 2px solid #000;
+            image-rendering: pixelated;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .profile-info {
+            text-align: center;
+            background: rgba(20, 20, 20, 0.9);
+            padding: 14px 12px 16px;
+            border-radius: 6px;
+            border: 2px solid #000;
+            box-shadow: 0 3px 0 #000;
+            width: 100%;
+        }
+
+        .info-item {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-label {
+            font-size: 10px;
+            color: var(--mc-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            text-shadow: 1px 1px 0 #000;
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #d0ffd6;
+            line-height: 1.4;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .stat-box {
+            background: #222;
+            padding: 8px 6px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid #000;
+        }
+
+        .stat-number {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--mc-gold);
+            margin-bottom: 3px;
+        }
+
+        .stat-label {
+            font-size: 8px;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .message-section {
+            background: rgba(20, 20, 20, 0.9);
+            padding: 12px 10px;
+            border-radius: 6px;
+            border: 2px solid #000;
+            box-shadow: 0 3px 0 #000;
+            text-align: center;
+            margin-bottom: 12px;
+            width: 100%;
+            position: relative;
+        }
+
+        .message-section::before {
+            content: "MINECRAFT CHAT";
+            position: absolute;
+            top: -11px;
+            left: 6px;
+            font-size: 6px;
+            background: #111;
+            padding: 1px 6px;
+            border: 1px solid #000;
+            border-radius: 4px;
+            text-shadow: 1px 1px 0 #000;
+        }
+
+        .message-section h2 {
+            font-size: 13px;
+            margin-bottom: 10px;
+            color: var(--mc-gold);
+            text-shadow: 1px 1px 0 #000;
+            margin-top: 10px;
+        }
+
+        .message-section p {
+            font-size: 10px;
+            line-height: 1.6;
+            color: #d0ffd6;
+            margin: 8px auto;
+            font-weight: 400;
+        }
+
+        .celebration-box {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+            width: 100%;
+        }
+
+        .celebration-item {
+            background: #222;
+            padding: 8px 6px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid #000;
+            transition: all 0.2s ease;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .celebration-item:active {
+            transform: translateY(1px);
+        }
+
+        .celebration-emoji {
+            font-size: 24px;
+            margin-bottom: 4px;
+            image-rendering: pixelated;
+        }
+
+        .celebration-text {
+            font-size: 8px;
+            font-weight: 600;
+            color: #d0ffd6;
+            line-height: 1.3;
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .mc-message-display {
+            background: #111;
+            border: 2px solid #000;
+            border-radius: 4px;
+            padding: 12px 10px;
+            margin: 14px auto;
+            width: 100%;
+            text-align: center;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            line-height: 1.6;
+            color: #d0ffd6;
+            font-weight: 500;
+        }
+
+        .mc-button {
+            width: 100%;
+            padding: 12px 10px;
+            font-family: "Press Start 2P", system-ui, sans-serif;
+            font-size: 10px;
+            border-radius: 4px;
+            border: 2px solid #000;
+            background: linear-gradient(to bottom, #ffdd33, #ffb347);
+            box-shadow: 0 3px 0 #000;
+            color: #000;
+            text-align: center;
+            cursor: pointer;
+            margin: 8px auto;
+            display: block;
+        }
+
+        .mc-button:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #000;
+        }
+
+        .youtube-link {
+            margin-top: 12px;
+            width: 100%;
+        }
+
+        .youtube-btn {
+            display: block;
+            background: linear-gradient(to bottom, #FF0000, #CC0000);
+            color: white;
+            padding: 12px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 10px;
+            transition: all 0.2s ease;
+            border: 2px solid #000;
+            box-shadow: 0 3px 0 #000;
+            width: 100%;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .youtube-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #000;
+        }
+
+        footer {
+            text-align: center;
+            padding-top: 14px;
+            border-top: 1px solid #333;
+            color: #aaa;
+            font-size: 8px;
+            margin-top: 16px;
+            width: 100%;
+        }
+
+        .designer-credit {
+            font-size: 9px;
+            color: #888;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #444;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 480px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="birthday-badge">🎂 Happy Birthday 🎂</div>
+            <h1>강유승</h1>
+            <p class="subtitle">2025년 12월 10일 | 25살 생일을 축하합니다!</p>
+        </header>
+
+        <div class="main-content">
+            <div class="profile-section">
+                <div class="avatar-container">
+                    <div class="avatar">🎮</div>
+                </div>
+            </div>
+
+            <div class="profile-info">
+                <div class="info-item">
+                    <div class="info-label">플레이어</div>
+                    <div class="info-value">강유승</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">나이</div>
+                    <div class="info-value">25</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">채널명</div>
+                    <div class="info-value">@6soup</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number">32만</div>
+                        <div class="stat-label">구독자</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">🎂</div>
+                        <div class="stat-label">생일</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message-section">
+            <h2>마인크래프트 축하 메세지 생성기</h2>
+            <p>버튼을 눌러 마크식 축하 메세지를 받아보세요!</p>
+        </div>
+
+        <div class="mc-message-display" id="mcMessage">
+            [SYSTEM] 축하 메세지 준비 중...
+        </div>
+
+        <button class="mc-button" id="mcButton">
+            🎁 축하 메세지 생성
+        </button>
+
+        <div class="celebration-box">
+            <div class="celebration-item">
+                <div class="celebration-emoji">🎵</div>
+                <div class="celebration-text">노트블럭<br>마스터</div>
+            </div>
+            <div class="celebration-item">
+                <div class="celebration-emoji">🏗️</div>
+                <div class="celebration-text">창의력<br>빌더</div>
+            </div>
+            <div class="celebration-item">
+                <div class="celebration-emoji">⚔️</div>
+                <div class="celebration-text">32만<br>동료</div>
+            </div>
+        </div>
+
+        <div class="youtube-link">
+            <a href="https://youtube.com/@6soup?si=XTqwqxZZdYI1EmMe" class="youtube-btn" target="_blank">
+                ▶ 유튜브 채널
+            </a>
+        </div>
+
+        <footer>
+            <p>✨ 2025년 12월 10일 생일 축하 ✨</p>
+            <div class="designer-credit">
+                🎨 Designed by 이서홍
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const mcMessages = [
+            "🎂 [SYSTEM] 강유승의 생일 월드가 생성되었습니다!",
+            "💎 [PLAYER] 다이아보다 희귀한 25레벨이 탄생했어요!",
+            "🎵 [REDSTONE] 오늘 노트블럭은 생일 축가만 재생 중",
+            "🧨 [MOB] 크리퍼도 폭발 대신 축하해줍니다!",
+            "⚔️ [SYSTEM] 강유승 특수 버프 적용: [생일 Lv.25]",
+            "🌍 [SERVER] 모든 플레이어가 축하 중입니다!",
+            "🎁 [INVENTORY] 생일 선물이 자동 지급되었습니다!",
+            "✨ [BROADCAST] 6soup의 생일을 축하합니다!"
+        ];
+
+        const mcButton = document.getElementById('mcButton');
+        const mcMessage = document.getElementById('mcMessage');
+
+        mcButton.addEventListener('click', () => {
+            const randomMsg = mcMessages[Math.floor(Math.random() * mcMessages.length)];
+            mcMessage.textContent = randomMsg;
+            
+            // 폭죽 이펙트
+            createFireworks();
+        });
+
+        function createFireworks() {
+            const fireworks = ['🎆', '🧨', '✨', '💥', '⭐'];
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.classList.add('confetti');
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = '50%';
+                    particle.innerHTML = fireworks[Math.floor(Math.random() * fireworks.length)];
+                    particle.style.fontSize = (Math.random() * 16 + 12) + 'px';
+                    document.body.appendChild(particle);
+                    
+                    let top = window.innerHeight / 2;
+                    const angle = (Math.random() * Math.PI * 2);
+                    const velocity = Math.random() * 3 + 2;
+                    const vx = Math.cos(angle) * velocity;
+                    const vy = Math.sin(angle) * velocity;
+                    let t = 0;
+                    
+                    const interval = setInterval(() => {
+                        t++;
+                        particle.style.left = (parseFloat(particle.style.left) + vx / 10) + '%';
+                        particle.style.top = (top + vy * t - t * t * 0.1) + 'px';
+                        particle.style.opacity = 1 - t / 50;
+                        
+                        if (t > 50) {
+                            clearInterval(interval);
+                            particle.remove();
+                        }
+                    }, 20);
+                }, i * 30);
+            }
+        }
+
+        // 페이지 로드 시 초기 메세지
+        window.addEventListener('load', () => {
+            createFireworks();
+        });
+    </script>
+</body>
+</html>
